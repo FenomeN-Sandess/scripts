@@ -85,7 +85,10 @@ ok "BBR enabled"
 # ═══════════════════════════════════════════════════════════
 step "Install Go 1.22.0"
 cd /root
-wget -q --show-progress https://go.dev/dl/go1.22.0.linux-amd64.tar.gz
+echo "  Downloading Go 1.22.0..."
+curl -L --progress-bar -o go1.22.0.linux-amd64.tar.gz \
+    https://go.dev/dl/go1.22.0.linux-amd64.tar.gz
+echo "  Extracting..."
 rm -rf /usr/local/go
 tar -C /usr/local -xzf go1.22.0.linux-amd64.tar.gz
 rm -f go1.22.0.linux-amd64.tar.gz
@@ -189,7 +192,7 @@ echo "     Done! Setup complete."
 echo "================================================="
 echo ""
 echo "  Domain  : $PAID_DOMAIN"
-echo "  Connect : naive+https://${PROXY_USER}:${PROXY_PASS}@${PAID_DOMAIN}:443"
+echo "  Connect : naive+https://${PROXY_USER}:${PROXY_PASS}@${PAID_DOMAIN}:443${NC}"
 echo ""
 echo "  Logs    : journalctl -u caddy -f"
 echo "  Config  : /etc/caddy/Caddyfile"
