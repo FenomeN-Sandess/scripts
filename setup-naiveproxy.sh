@@ -53,16 +53,16 @@ echo ""
 read -r -p "  Paid domain       : " PAID_DOMAIN
 read -r -p "  Email (TLS)       : " MAIL
 read -r -p "  Proxy username    : " PROXY_USER
-read -r -s -p "  Proxy password    : " PROXY_PASS
-echo ""
+read -r -p "  Proxy password    : " PROXY_PASS
 read -r -p "  Website (reverse) : " WEBSITE
 
 echo ""
 echo "-------------------------------------------------"
-echo "  Domain  : $PAID_DOMAIN"
-echo "  Email   : $MAIL"
-echo "  User    : $PROXY_USER"
-echo "  Website : $WEBSITE"
+echo "  Domain   : $PAID_DOMAIN"
+echo "  Email    : $MAIL"
+echo "  User     : $PROXY_USER"
+echo "  Password : $PROXY_PASS"
+echo "  Website  : $WEBSITE"
 echo "-------------------------------------------------"
 read -r -p "  Continue? [y/N] " confirm
 [[ "$confirm" =~ ^[Yy]$ ]] || { echo "Cancelled."; exit 0; }
@@ -192,7 +192,7 @@ echo "     Done! Setup complete."
 echo "================================================="
 echo ""
 echo "  Domain  : $PAID_DOMAIN"
-echo "  Connect : naive+https://${PROXY_USER}:${PROXY_PASS}@${PAID_DOMAIN}:443${NC}"
+echo "  Connect : naive+https://${PROXY_USER}:${PROXY_PASS}@${PAID_DOMAIN}:443"
 echo ""
 echo "  Logs    : journalctl -u caddy -f"
 echo "  Config  : /etc/caddy/Caddyfile"
